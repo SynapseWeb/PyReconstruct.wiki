@@ -1,3 +1,7 @@
+<p align="center">
+<img src="assets/logo.png" alt="PyReconstruct logo" title="PyReconstruct logo">
+</p>
+
 # Welcome!
 
 PyReconstruct is image segmentation software written entirely in Python and based on RECONSTRUCT (synapseweb.clm.utexas.edu). 
