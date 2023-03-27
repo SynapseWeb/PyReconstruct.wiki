@@ -4,10 +4,13 @@
 
 # Welcome!
 
-PyReconstruct is image segmentation software written entirely in Python and based on RECONSTRUCT (synapseweb.clm.utexas.edu). 
+PyReconstruct is  an actively maintained, extensible version of **RECONSTRUCT** (synapseweb.clm.utexas.edu) written entirely Python. In this wiki, you will find information concerning installing and launching PyReconstruct, a quickstart guide, an explanation of PyReconstruct data structures, and more.
+
+Browse this wiki using the links below or in the side bar.
 
 # Wiki navigation
 
-1. [Installing and launching PyReconstruct](Installation)
-2. [Getting started](Quickstart)
-3. [Data structures](Structures)
+1. [Installing and running PyReconstruct](Installation)
+2. [Getting started tracing](Quickstart)
+3. [Overview and data structures](Structures)
+4. [User interface](UI)
