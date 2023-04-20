@@ -12,5 +12,5 @@ Browse this wiki using the links below or in the side bar.
 
 1. [Installing and running PyReconstruct](Installation)
 2. [Getting started tracing](Quickstart)
-3. [Overview and data structures](Structures)
+3. [Overview and data structures](Overview)
 4. [User interface](UI)
