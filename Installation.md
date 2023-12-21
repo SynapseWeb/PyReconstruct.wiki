@@ -1,7 +1,7 @@
 PyReconstruct can be installed on just about any major operating system. Installing PyReconstruct is a 3-step process:
 
-1.  Make sure you have `Python 3.9` or `3.10` and `git`.
-2.  Clone the repository to your local machine.
+1.  Make sure you have `Python 3.9`, `Python 3.10`, or `Python 3.11` and `git`.
+2.  Clone the PyReconstruct repository to your local machine.
 3.  Install PyReconstruct's dependencies, which are found in `src/requirements.txt`.
 
 A detailed installation guide follows below.
@@ -29,7 +29,7 @@ Once Python has been downloaded, restart the command prompt and re-run `python -
 
 # Installing git
 
-Installing `git` it is very simple.
+Installing `git` is very simple.
 
 -   Windows: `git` can be downloaded [here](https://git-scm.com/download/win). (On most modern computers, use the 64-bit installer.)
 
@@ -42,9 +42,9 @@ During installation, you can accept all defaults or customize the installation a
 
 # Cloning this repository
 
-*Cloning* is similar to copying the code in a repository onto your local machine. However, unlike copying the code directly, a clone remains "linked" to the repository hosted on GitHub, and any changes we make remotely can be incorporated into your cloned copy.
+*Cloning* is similar to copying the code in a repository onto your local machine. However, unlike copying the code directly, a clone remains "linked" to the repository hosted on GitHub. Any changes we make remotely can be incorporated into your cloned copy.
 
-Cloning can be done through through automated install scripts or through `git`'s command line interface. You can clone the repository anywhere you like on your machine.
+Cloning can be done through automated install scripts or through `git`'s command line interface. You can clone the repository anywhere you like on your machine.
 
 
 ## Automated installation
@@ -97,7 +97,7 @@ If you don't want to hassle with installing dependencies manually, we have writt
 
 ## Manual installation
 
-Dependencies needed to run pyReconstruct can be found at `src/requirements.txt`. You can install dependencies via PIP:
+Dependencies needed to run pyReconstruct can be found at `src/requirements.txt`. You can install dependencies via Pip:
 
 `pip install -r src/requirements.txt`
 
