@@ -1,0 +1,28 @@
+#+begin_html
+  <p align="center">
+#+end_html
+
+#+begin_html
+  </p>
+#+end_html
+
+* Welcome!
+:PROPERTIES:
+:CUSTOM_ID: welcome
+:END:
+PyReconstruct is an actively maintained, extensible version of
+*RECONSTRUCT* (synapseweb.clm.utexas.edu) written entirely in Python. In
+this wiki, you will find information concerning installing and launching
+PyReconstruct, a quickstart guide, an explanation of PyReconstruct data
+structures.
+
+Browse this wiki using the links below or in the side bar.
+
+* Wiki navigation
+:PROPERTIES:
+:CUSTOM_ID: wiki-navigation
+:END:
+1. [[file:Installation][Installing and running PyReconstruct]]
+2. [[file:Quickstart][Getting started tracing]]
+3. [[file:Overview][Overview and data structures]]
+4. [[file:UI][User interface]]
