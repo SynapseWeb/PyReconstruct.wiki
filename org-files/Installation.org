@@ -1,42 +1,109 @@
-PyReconstruct can be installed on just about any major operating system.
-Installing PyReconstruct is a 3-step process:
+#+EXPORT_FILE_NAME: ../Installation.md
+#+OPTIONS: toc:nil
 
-1. Make sure you have =Python 3.9=, =Python 3.10=, or =Python 3.11= and
-   =git=.
-2. Clone the PyReconstruct repository to your local machine.
-3. Install PyReconstruct's dependencies, which are found in
-   =src/requirements.txt=.
+PyReconstruct can be installed on just about any major operating system. While there are several ways you can install the application, we suggest using a virtual environment managed by ~Conda~ or Python's built-in ~venv~ module. Know that PyReconstruct is under active development at the time of writing this installation guide, and please contact us should you have questions.
 
-A detailed installation guide follows below.
+#+TOC: headlines 2
 
-* Checking your version of Python
-:PROPERTIES:
-:CUSTOM_ID: checking-your-version-of-python
-:END:
-To check which version of Python you currently have, run the command
-=python --version= in a terminal.
+* Install
+** With Conda
+
+Installing PyReconstruct with the Conda package manager is convenient, as you will not need to deal with installing many of the dependencies required to run PyReconstruct.
+
+*** Install Conda
+
+Install Conda onto your local machine following the [[https://conda.io/projects/conda/en/latest/user-guide/install/index.html][instructions on the Conda website]]. (We suggest installing ~Miniconda~, a slim version of the Conda package manager.)
+   
+*** Open a terminal
+
+- In Windows, click ~START~ and open ~Anaconda prompt~
+
+- In macOS/Linux, search for the terminal.
+
+You should see ~(base)~ before the prompt, indicating that Conda is active and you are in the "base" environment. If you do not see that, please refer back to the Conda website on how to initialize Conda.
+
+(For macOS/Linux users: You may not want the base environment always activated when opening a terminal. In some cases, this can cause problems. To change this, simply run the following command: =conda config --set auto_activate base false=. The next time you open the terminal, the base environment will not be activated. You can activate it by running =conda activate=.)
+   
+*** Create a virtual environment
+
+Create a new virtual environment named "pyreconstruct" with Python 3.11 by running the following command: =conda create -n pyreconstruct python=3.11=
+
+Note: You can name the virtual environment anything you'd like; however, be sure to change the commands that follow with the correct name.
+
+*** Activate the virtual environment
+
+Active the virtual environment by running the following command: =conda activate pyreconstruct=
+
+~(base)~ should now be changed to ~(pyreconstruct)~, indicating the pyreconstruct virtual environment is now active in your current terminal.
+
+*** Install PyReconstruct
+
+Install PyReconstruct into the virtual environment by running the following command:
+
+=pip install git+https://github.com/synapseweb/pyreconstruct=
+
+(Note: If you get an error warning you that pip is not installed, install it by running the following command: =conda install pip=. Then try installing pip installing PyReconstruct again.)
+
+** With venv
+
+Installing PyReconstruct using python built-in ~venv~ module is also convenient, but you will first need to ensure you are running Python 3.9, 3.10, or 3.11.
+
+*** Checking your version of Python
+
+To check which version of Python you currently have, run the command =python --version= in a terminal.
 
 - Windows: Click =START= and search for =command prompt=.
-
+  
 - Mac: Search for the =Terminal= app.
 
-If there is an error (which likely means Python is not installed) or if
-you need to upgrade, you should install/re-install Python.
+If there is an error (which likely means Python is not installed) or if you need to upgrade, you should install/re-install Python. In Windows, Python can be installed in the app store. In macOS, you can find an installer [[https://apps.microsoft.com/store/detail/python-310/9PJPW5LDXLZ5][here]].
 
-- Windows: Python can be downloaded
-  [[https://apps.microsoft.com/store/detail/python-310/9PJPW5LDXLZ5][here]]
-  in the Microsoft app store. Be sure to download Python 3.10. (During
-  installation, if prompted, add Python to Path by clicking the
-  checkbox.)
+Once Python has been installed, restart the command prompt and re-run =python --version=.
 
-- Mac: Python can be downloaded
-  [[https://www.python.org/downloads/release/python-3109/][here]].
-  Scroll to the bottom of the page and find the macOS installer.
+*** Create a new virtual environment
 
-Once Python has been downloaded, restart the command prompt and re-run
-=python --version= to see if you have successfully installed Python.
+- Change the working directory to the directory where you would like to install the pyreconstruct virtual environment using the =cd= command followed by the directory.
+  
+- Create a new virtual environment called "pyreconstruct": =python -m venv pyreconstruct=
 
-* Installing git
+- Note: You can name the virtual environment anything you want, but be sure to change the commands below if you do.
+
+- You should now have a new folder called ~pyreconstruct~ containing the virtual environment in your current working directory.
+
+*** Activate the environement
+
+Activate the virtual environment by running the following command(s):
+
+- In Windows: =.\pyreconstruct\Scripts\activate= (Change =activate= to =Activate.ps1= if you are using PowerShell.)
+  
+- In macOS/Linus: =source pyreconstruct/bin/activate=
+
+You should now see =(pyreconstruct)= before the terminal prompt, indicating the virtual environment is active in the current terminal.
+
+*** Install PyReconstruct
+
+With the virtual environment active, install PyReconstruct by running the following command:
+
+=pip install git+https://github.com/synapseweb/pyreconstruct=
+
+* Launch
+
+With the virtual environment active (see install instructions on how to activate the virtual environment), launch PyReconstruct by running the following command:
+
+=PyReconstruct=
+
+(Note the first time launching PyReconstruct might take up to a minute depending on your system. Subsequently launching the application should be quicker.)
+
+* Update
+
+To update PyReconstruct, make sure the pyreconstruct virtual environment is activated and run the following command: =PyReconstruct --update=
+
+* Development version
+
+Please refer to the [[https://wikis.utexas.edu/display/khlab/KH+Lab+Wiki+Home][Harris lab wiki]] to install a developer's version of PyReconstruct, complete with Neuroglancer and scripts for exporting groups to labels.
+
+* Extra :noexport:
+** Installing git
 :PROPERTIES:
 :CUSTOM_ID: installing-git
 :END:
@@ -52,7 +119,7 @@ Installing =git= is very simple.
 During installation, you can accept all defaults or customize the
 installation as you see fit.
 
-* Cloning this repository
+** Cloning this repository
 :PROPERTIES:
 :CUSTOM_ID: cloning-this-repository
 :END:
@@ -65,7 +132,7 @@ Cloning can be done through automated install scripts or through =git='s
 command line interface. You can clone the repository anywhere you like
 on your machine.
 
-** Automated installation
+*** Automated installation
 :PROPERTIES:
 :CUSTOM_ID: automated-installation
 :END:
@@ -88,7 +155,7 @@ found in your operating system's folder under the =launch= directory.)
 - For both Windows and Mac users, run the install script by
   double-clicking on the file.
 
-** Command line
+*** Command line
 :PROPERTIES:
 :CUSTOM_ID: command-line
 :END:
@@ -96,7 +163,7 @@ Cloning the repository via =git= is even simpler if you're comfortable
 using the command line:
 =git clone https://www.github.com/SynapseWeb/PyReconstruct /destination/path/to/a/new/local/repo=
 
-* Launching PyReconstruct for the first time
+** Launching PyReconstruct for the first time
 :PROPERTIES:
 :CUSTOM_ID: launching-pyreconstruct-for-the-first-time
 :END:
@@ -105,7 +172,7 @@ PyReconstruct depends on other Python packages to run (hence,
 automatically, but they can be downloaded manually if you prefer
 managing them yourself.
 
-** Automated installation
+*** Automated installation
 :PROPERTIES:
 :CUSTOM_ID: automated-installation-1
 :END:
@@ -132,7 +199,7 @@ have written convenience scripts that do this for you.
    your computer you'd like. (Note: Only move the shortcut and not the
    launch script itself.)
 
-** Manual installation
+*** Manual installation
 :PROPERTIES:
 :CUSTOM_ID: manual-installation
 :END:
@@ -168,7 +235,7 @@ The instructions above can be tailored to your own purposes. You do you.
 Launch the application by running the following:
 =python src/pyReconstruct.py=
 
-* Updating
+** Updating
 :PROPERTIES:
 :CUSTOM_ID: updating
 :END:
@@ -182,7 +249,7 @@ GitHub repository will be reflected in your local clone.
 Updates are automatically installed when running the =run= scripts.
 However, you can update your repo manually using the command line.
 
-** Git command line interface
+*** Git command line interface
 :PROPERTIES:
 :CUSTOM_ID: git-command-line-interface
 :END:
@@ -199,7 +266,7 @@ main branch: =git fetch --all && git reset --hard origin/main=. Be thee
 forewarned: This will destroy any changes you've made to the local
 repository.)
 
-* Uninstalling
+** Uninstalling
 :PROPERTIES:
 :CUSTOM_ID: uninstalling
 :END:
