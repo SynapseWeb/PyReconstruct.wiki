@@ -1,19 +1,19 @@
 #+EXPORT_FILE_NAME: ../Installation.md
 #+OPTIONS: toc:nil
 
-PyReconstruct can be installed on just about any major operating system. While there are several ways you can install the application, we suggest using a virtual environment managed by ~Conda~ or Python's built-in ~venv~ module.
+PyReconstruct can be installed on just about any major operating system. We recommend installing PyReconstruct into a virtual environment managed by ~Conda~. This page includes instructions for installing and launching the application.
 
-Please known that PyReconstruct is under active development at the time of writing this installation guide, and the instructions on this page will likely change. Let us know if you have any questions or if something isn't working as expected.
+Keep in mind that PyReconstruct is under active development at the time of writing this guide, and these instructions will likely change. Let us know if you have any questions or if something isn't working as expected.
 
 #+TOC: headlines 1
 
 * Install with Conda
 
-Installing PyReconstruct with the Conda package manager is convenient, since you won't need to deal with installing many of the dependencies required to run PyReconstruct.
+Installing PyReconstruct with the Conda package manager is convenient, since you won't need to deal with installing PyReconstruct's dependencies, nor will you have to worry about which version of Python your machine is running.
 
 ** 1. Install Conda
 
-If you do not already have Conda on your local machine, follow the [[https://conda.io/projects/conda/en/latest/user-guide/install/index.html][instructions on the Conda website]] to install it.
+If you do not already have Conda on your machine, follow the [[https://conda.io/projects/conda/en/latest/user-guide/install/index.html][instructions on the Conda website]] to install it.
 
 We suggest installing ~Miniconda~, a slimmed down version of the Conda package manager, and selecting the default options during the installation process.
    
@@ -27,11 +27,17 @@ You should see ~(base)~ appear before the terminal prompt, indicating that Conda
 
 *** Note for macOS/Linux users
 
-You may not want the base environment always active when opening a terminal. In some cases, this can cause problems. To change this, simply run the following command: =conda config --set auto_activate_base false=. The next time you open the terminal, the base environment will not be activated. You can activate it by running =conda activate=.
+You may not want the base environment always active when opening a terminal. (This can, in some cases, cause problems.) To make sure the base environment is not automatically activated when opening a terminal, simply run the following command:
+
+=conda config --set auto_activate_base false=
+
+You can subsequently activate the base environment by running =conda activate=.
    
 ** 3. Create a virtual environment
 
-Create a new virtual environment named "harris" with Python 3.11 by running the following command: =conda create -n harris python=3.11 git=
+Create a new virtual environment named "harris" that includes Python 3.11 by running the following command:
+
+=conda create -n harris python=3.11 git=
 
 Note: You can name the virtual environment anything you'd like; however, be sure to change the commands that follow with the correct environment name.
 
@@ -51,79 +57,16 @@ Active the virtual environment by running the following command: =conda activate
 
 Install PyReconstruct into the virtual environment by running the following command:
 
-=pip install git+https://github.com/synapseweb/pyreconstruct@neu466g=
+=pip install git+https://github.com/synapseweb/pyreconstruct=
 
 (Note: If you get an error warning you that pip is not installed, install it by running the following command: =conda install pip=. Then try pip installing PyReconstruct again using the above command.)
-
-After installing PyReconstruct, you can skip below to [[id:78d75bc4-6b7c-4d36-813f-0637513db706][Launch PyReconstruct]].
-
-* Install with venv
-
-Alternatively, installing PyReconstruct using python's built-in ~venv~ module is also convenient, but you will first need to make sure you are running Python 3.9, 3.10, or 3.11 and that you have =git= installed.
-
-** 1. Check your version of Python
-
-Open a terminal
-
-- Windows: Click =START= and search for =command prompt=.
-  
-- macOS/Linux: Search for the =Terminal=.
-
-Run the command =python --version=. This should print the version of Python evoked by the =python= command to your console.
-
-*** Error or wrong version of Python?
-
-If the above command produces an error (likely means Python is not installed) or if you need to upgrade, you should install/re-install Python.
-
-- Windows: Python can be installed from the  app store.
-  
-- macOS: You can find installers [[https://www.python.org/downloads/macos/][here]].
-
-Once Python has been installed, restart your terminal and re-run =python --version=. 
-
-** 2. Make sure you have git instaled
-
-If you do not have =git=, please install it:
-
-- Windows: Follow [[https://github.com/git-guides/install-git][these instructions]] to install git.
-  
-- macOS: Install the Xcode command line tools, which includes git, by running the following command in a terminal and following the prompts: =xcode-select --install=
-
-** 3. Create a new virtual environment
-
-- Change the working directory to the directory where you would like to install the pyreconstruct virtual environment using the =cd= command followed by the directory.
-  
-- Create a new virtual environment called "harris": =python -m venv harris=
-
-- Note: You can name the virtual environment anything you want, but be sure to change the commands below if you do.
-
-- You should now have a new folder called ~harris~ containing the virtual environment in your current working directory.
-
-** 4. Activate the environement
-:PROPERTIES:
-:ID:       2d6caeae-e00f-47c3-8843-da335a249c69
-:END:
-
-Activate the virtual environment by running the following command(s):
-
-- Windows: =.\harris\Scripts\activate= (Change =activate= to =Activate.ps1= if you are using PowerShell.)
-  
-- macOS/Linux: =source harris/bin/activate=
-
-You should now see =(harris)= appear before the terminal prompt, indicating the virtual environment is active in the current terminal.
-
-** 5. Install PyReconstruct
-
-With the virtual environment active, install PyReconstruct by running the following command:
-
-=pip install git+https://github.com/synapseweb/pyreconstruct@neu466g=
 
 * Launch PyReconstruct
 :PROPERTIES:
 :ID:       78d75bc4-6b7c-4d36-813f-0637513db706
 :END:
 
-With the virtual environment active (see install instructions on how to activate the virtual environment with [[id:f13d8eaa-a2f6-4b26-902e-1cb795787db1][Conda]] or with [[id:2d6caeae-e00f-47c3-8843-da335a249c69][venv]]), launch PyReconstruct by running the following command: =PyReconstruct=
+With the virtual environment active (see install instructions on how to activate the virtual environment with [[id:f13d8eaa-a2f6-4b26-902e-1cb795787db1][Conda]]), launch PyReconstruct by running the following command: =PyReconstruct=
 
 (Note the first time launching PyReconstruct might take up to a minute depending on your system. Subsequently launching the application should be quicker.)
 
@@ -131,11 +74,23 @@ With the virtual environment active (see install instructions on how to activate
 
 To update PyReconstruct, make sure the virtual environment is activated and run the following command: =PyReconstruct --update=
 
+* Uninstall PyReconstruct
+
+Uninstalling PyReconstruct is as easy as deleting the virtual environment from your machine.
+
+If you installed PyReconstruct with ~Conda~, delete the virtual environment named ~harris~ using the following command:
+
+=conda remove -n harris --all=
+
+Remember to substitute the proper name for the virtual environment if it is something other than ~harris~.
+
+(If you would like to completely uninstall ~Conda~ from your machine, please follow the [[https://docs.anaconda.com/free/anaconda/install/uninstall/][uninstall instructions]] on the Conda website.)
+
 * Development version
 
 Please refer to the [[https://wikis.utexas.edu/display/khlab/KH+Lab+Wiki+Home][Harris lab wiki]] to install a developer's version of PyReconstruct, complete with Neuroglancer and scripts for exporting groups to labels.
 
-* Extra :noexport:
+* Extra/old :noexport:
 ** Installing git
 :PROPERTIES:
 :CUSTOM_ID: installing-git

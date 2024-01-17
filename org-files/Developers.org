@@ -1,0 +1,6 @@
+#+EXPORT_FILE_NAME: ../Developers.md
+#+OPTIONS: toc:nil
+
+The developer version of PyReconstruct integrates manual segmentation with the machine-guided segmentation efforts that are ongoing in our lab.
+
+#+TOC: headlines 1
