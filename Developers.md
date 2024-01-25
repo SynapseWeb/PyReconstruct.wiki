@@ -5,14 +5,14 @@ Currently, the developer version is available in Linux/macOS, but can be run thr
 
 # Table of Contents
 
-1.  [Set up / install](#org90ce12d)
-2.  [Launch PyReconstruct](#org5e25656)
-3.  [Make zarrs from contours](#orgcdcd685)
-4.  [Use TOML for config](#orge844d0d)
-5.  [View zarrs in Neuroglancer](#orgaea3414)
+1.  [Set up / install](#org2d9ffc4)
+2.  [Launch PyReconstruct](#org63d4060)
+3.  [Make zarrs from contours](#orgd6e47b8)
+4.  [Use TOML for config](#org686fb2b)
+5.  [View zarrs in Neuroglancer](#org6e7b9b1)
 
 
-<a id="org90ce12d"></a>
+<a id="org2d9ffc4"></a>
 
 # Set up / install
 
@@ -46,7 +46,7 @@ Should the above fail on your machine (likely due to an issue with environment v
 Finally, re-run the test command above and make sure you get output.
 
 
-<a id="org5e25656"></a>
+<a id="org63d4060"></a>
 
 # Launch PyReconstruct
 
@@ -58,7 +58,7 @@ Make sure the virtual environment is activated and run PyReconstruct:
 `PyReconstruct` is also aliased to `pyrecon` and `pr`. (Note: `make env` will not overwrite aliases already present in your terminal.)
 
 
-<a id="orgcdcd685"></a>
+<a id="orgd6e47b8"></a>
 
 # Make zarrs from contours
 
@@ -83,30 +83,30 @@ This command takes a single argument, the filepath to the jser file you would li
 
 For example, the following command exports a series in `my_series.jser` to zarr and creates labels for all objects in the group `dendrites`.
 
-    ng-create-zarr ~/zarr_me_up_scottie/my_series.jser --groups dendrites
+    ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites
 
 You can also export multiple groups, for example, `dendrites` and `spines`, assuming the groups exist in the jser file.
 
-    ng-create-zarr ~/zarr_me_up_scottie/my_series.jser --groups dendrites spines
+    ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites spines
 
 Omitting the `--groups` flag will produce a zarr that only includes the series images.
 
 
 ### Change default padding
 
-`ng-create-zarr` will export a zarr delimited by a bounding box that includes all objects in each of the specified groups. The zarr will contain as many sections as the groups appear on.
+`ng-create-zarr` will export a zarr delimited by a bounding box that includes all objects in each of the specified groups. The zarr will contain as many sections as the objects appear on.
 
-When tracing, contours are generally drawn along the middle of the plasma membrane, and simply setting the maximum x and y of the zarr based on the contours alone would result in a zarr with objects whose membranes are cut off. 
+Contours are generally drawn along the middle of the plasma membrane, and creating a bounding box based on the contours alone would result in a zarr with objects whose membranes are cut off. 
 
-To get around, a 50-pixel padding is added by default to the maximum x and y to make sure membranes are export to the zarr in their entirety.
+To get around this, a 50-pixel padding is added to make sure membranes are exported to the zarr in their entirety.
 
 The default padding can be changed with the `--padding` flag:
 
     # Increase padding to 100 px
-    ng-create-zarr ~/zarr_me_up_scottie/my_series.jser --groups dendrites spines --padding 100
+    ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites spines --padding 100
     
     # Remove padding completely
-    ng-create-zarr ~/zarr_me_up_scottie/my_series.jser --groups dendrites spines --padding 0
+    ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites spines --padding 0
 
 
 ### Change default voxel magnification
@@ -114,17 +114,17 @@ The default padding can be changed with the `--padding` flag:
 Voxel dimension in z is determined by the section thickness of the series, and by default, `ng-create-zarr` will export a zarr with a voxel magnification of 0.008 μm in x and y. This can be changed by using the `--mag` flag:
 
     # Export a zarr with voxels at 0.004 x 0.004 μm in x and y
-    ng-create-zarr ~/zarr_me_up_scottie/my_series.jser --groups dendrites spines --mag 0.004
+    ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites spines --mag 0.004
 
 
-<a id="orge844d0d"></a>
+<a id="org686fb2b"></a>
 
 # Use TOML for config
 
 <blah&#x2026;>
 
 
-<a id="orgaea3414"></a>
+<a id="org6e7b9b1"></a>
 
 # View zarrs in Neuroglancer
 

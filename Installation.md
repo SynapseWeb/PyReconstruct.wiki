@@ -1,18 +1,18 @@
-PyReconstruct can be installed on just about any major operating system. We recommend installing PyReconstruct into a virtual environment managed by `Conda`. This page includes instructions for installing and launching the application.
+PyReconstruct can be installed on just about any major operating system. We recommend installing PyReconstruct into a virtual environment managed by `Conda`, and this page walks you through that process.
 
-Keep in mind that PyReconstruct is under active development at the time of writing this guide, and these instructions will likely change. Let us know if you have any questions or if something isn't working as expected.
+PyReconstruct is undergoing heavy development at the time of writing this guide, and these instructions may change. Let us know if you have any questions or if something isn't working as expected.
 
 
 # Table of Contents
 
-1.  [Install with Conda](#orgec71211)
-2.  [Launch PyReconstruct](#orge6b21b3)
-3.  [Update PyReconstruct](#org23f29a4)
-4.  [Uninstall PyReconstruct](#orgd679f76)
-5.  [Development version](#org39beca5)
+1.  [Install with Conda](#org2de5a66)
+2.  [Launch PyReconstruct](#org0574728)
+3.  [Update PyReconstruct](#org6c273ae)
+4.  [Uninstall PyReconstruct](#orge976b45)
+5.  [Development version](#org6601c51)
 
 
-<a id="orgec71211"></a>
+<a id="org2de5a66"></a>
 
 # Install with Conda
 
@@ -53,7 +53,7 @@ Create a new virtual environment named "harris" that includes Python 3.11 by run
 Note: You can name the virtual environment anything you'd like; however, be sure to change the commands that follow with the correct environment name.
 
 
-<a id="org33e3574"></a>
+<a id="org48f235f"></a>
 
 ## 4. Activate the virtual environment
 
@@ -71,23 +71,23 @@ Install PyReconstruct into the virtual environment by running the following comm
 (Note: If you get an error warning you that pip is not installed, install it by running the following command: `conda install pip`. Then try pip installing PyReconstruct again using the above command.)
 
 
-<a id="orge6b21b3"></a>
+<a id="org0574728"></a>
 
 # Launch PyReconstruct
 
-With the virtual environment active (see install instructions on how to activate the virtual environment with [Conda](#org33e3574)), launch PyReconstruct by running the following command: `PyReconstruct`
+With the virtual environment active (see install instructions on how to activate the virtual environment with [Conda](#org48f235f)), launch PyReconstruct by running the following command: `PyReconstruct`
 
 (Note the first time launching PyReconstruct might take up to a minute depending on your system. Subsequently launching the application should be quicker.)
 
 
-<a id="org23f29a4"></a>
+<a id="org6c273ae"></a>
 
 # Update PyReconstruct
 
 To update PyReconstruct, make sure the virtual environment is activated and run the following command: `PyReconstruct --update`
 
 
-<a id="orgd679f76"></a>
+<a id="orge976b45"></a>
 
 # Uninstall PyReconstruct
 
@@ -102,9 +102,9 @@ Remember to substitute the proper name for the virtual environment if it is some
 (If you would like to completely uninstall `Conda` from your machine, please follow the [uninstall instructions](https://docs.anaconda.com/free/anaconda/install/uninstall/) on the Conda website.)
 
 
-<a id="org39beca5"></a>
+<a id="org6601c51"></a>
 
 # Development version
 
-Please refer to the [Harris lab wiki](https://wikis.utexas.edu/display/khlab/KH+Lab+Wiki+Home) to install a developer's version of PyReconstruct, complete with Neuroglancer and scripts for exporting groups to labels.
+Please refer to [this wiki page](Developers) to install a developer's version of PyReconstruct, complete with Neuroglancer and scripts for exporting groups to labels.
 

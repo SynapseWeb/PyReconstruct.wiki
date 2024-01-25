@@ -1,9 +1,9 @@
 #+EXPORT_FILE_NAME: ../Installation.md
 #+OPTIONS: toc:nil
 
-PyReconstruct can be installed on just about any major operating system. We recommend installing PyReconstruct into a virtual environment managed by ~Conda~. This page includes instructions for installing and launching the application.
+PyReconstruct can be installed on just about any major operating system. We recommend installing PyReconstruct into a virtual environment managed by ~Conda~, and this page walks you through that process.
 
-Keep in mind that PyReconstruct is under active development at the time of writing this guide, and these instructions will likely change. Let us know if you have any questions or if something isn't working as expected.
+PyReconstruct is undergoing heavy development at the time of writing this guide, and these instructions may change. Let us know if you have any questions or if something isn't working as expected.
 
 #+TOC: headlines 1
 
@@ -88,7 +88,7 @@ Remember to substitute the proper name for the virtual environment if it is some
 
 * Development version
 
-Please refer to the [[https://wikis.utexas.edu/display/khlab/KH+Lab+Wiki+Home][Harris lab wiki]] to install a developer's version of PyReconstruct, complete with Neuroglancer and scripts for exporting groups to labels.
+Please refer to [[file:Developers][this wiki page]] to install a developer's version of PyReconstruct, complete with Neuroglancer and scripts for exporting groups to labels.
 
 * Extra/old :noexport:
 ** Installing git

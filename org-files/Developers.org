@@ -83,33 +83,33 @@ This command takes a single argument, the filepath to the jser file you would li
 For example, the following command exports a series in ~my_series.jser~ to zarr and creates labels for all objects in the group ~dendrites~.
 
 #+BEGIN_SRC shell
-ng-create-zarr ~/zarr_me_up_scottie/my_series.jser --groups dendrites
+ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites
 #+END_SRC
 
 You can also export multiple groups, for example, ~dendrites~ and ~spines~, assuming the groups exist in the jser file.
 
 #+BEGIN_SRC shell
-ng-create-zarr ~/zarr_me_up_scottie/my_series.jser --groups dendrites spines
+ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites spines
 #+END_SRC
 
 Omitting the =--groups= flag will produce a zarr that only includes the series images.
 
 *** Change default padding
 
-=ng-create-zarr= will export a zarr delimited by a bounding box that includes all objects in each of the specified groups. The zarr will contain as many sections as the groups appear on.
+=ng-create-zarr= will export a zarr delimited by a bounding box that includes all objects in each of the specified groups. The zarr will contain as many sections as the objects appear on.
 
-When tracing, contours are generally drawn along the middle of the plasma membrane, and simply setting the maximum x and y of the zarr based on the contours alone would result in a zarr with objects whose membranes are cut off. 
+Contours are generally drawn along the middle of the plasma membrane, and creating a bounding box based on the contours alone would result in a zarr with objects whose membranes are cut off. 
 
-To get around, a 50-pixel padding is added by default to the maximum x and y to make sure membranes are export to the zarr in their entirety.
+To get around this, a 50-pixel padding is added to make sure membranes are exported to the zarr in their entirety.
 
 The default padding can be changed with the =--padding= flag:
 
 #+BEGIN_SRC shell
 # Increase padding to 100 px
-ng-create-zarr ~/zarr_me_up_scottie/my_series.jser --groups dendrites spines --padding 100
+ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites spines --padding 100
 
 # Remove padding completely
-ng-create-zarr ~/zarr_me_up_scottie/my_series.jser --groups dendrites spines --padding 0
+ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites spines --padding 0
 #+END_SRC
 
 *** Change default voxel magnification
@@ -118,7 +118,7 @@ Voxel dimension in z is determined by the section thickness of the series, and b
 
 #+BEGIN_SRC shell
 # Export a zarr with voxels at 0.004 x 0.004 μm in x and y
-ng-create-zarr ~/zarr_me_up_scottie/my_series.jser --groups dendrites spines --mag 0.004
+ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites spines --mag 0.004
 #+END_SRC
 
 * Use TOML for config
