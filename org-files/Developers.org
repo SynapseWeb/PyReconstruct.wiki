@@ -18,13 +18,13 @@ git clone https://github.com/synapseweb/PyReconstruct
 cd PyReconstruct/dev
 #+END_SRC
 
-Take a look at the Makefile options:
+Take a look at the Makefile targets (i.e., options):
 
 #+BEGIN_SRC shell
 make
 #+END_SRC
 
-Create the environment (the following creates a Conda virtual environment named ~pyrecon_dev~, links shell scripts, creates aliases, and adds the repo to the environment's ~sys.path)~:
+Create the environment:
 
 #+BEGIN_SRC shell
 make env
@@ -32,21 +32,21 @@ make env
 
 (You can change the default name of the virtual environment by changing =ENV_DIR= in the ~Makefile~ before running =make env=.)
 
-~link_shell.sh~, which is executed with the above command, adds commands into your virtual environment, modifies pre- and post-environement activation hooks, and amends =sys.path= to include the repo root. To check that these scripts were linked properly, we have included a simple test command, which should produce output to the terminal. Test it by running the following:
+~link_shell.sh~, which is executed with the above command, adds commands into your virtual environment, modifies pre- and post-environment activation hooks, and amends =sys.path= to include the repo root. To check that these scripts were linked properly, we have included a simple test command, which should produce output to the terminal. Test it by running the following:
 
 #+BEGIN_SRC shell
 conda activate pyrecon_dev
 yas-queens
 #+END_SRC
 
-Should the above fail on your machine (likely due to an issue with environment variable inheritance), make sure the virtual environment is activated and source the script manually:
+Should the above fail, make sure the virtual environment is activated and source the script manually:
 
 #+BEGIN_SRC shell
 conda activate pyrecon_dev
 ENV_DIR=$CONDA_PREFIX source link_shell.sh
 #+END_SRC
 
-Finally, re-run the test command above and make sure you get output.
+Finally, re-run the test command above.
 
 * Launch PyReconstruct
 
@@ -61,24 +61,30 @@ PyReconstruct
 
 * Make zarrs from contours
 
-Series images can be exported as zarrs and object groups in PyReconstruct can be exported as labels, which can be viewed in Neuroglancer.
+Series images can be exported as zarrs and PyReconstruct object groups can be exported as labels. The resulting zarr can then be viewed in Neuroglancer.
 
 ** Prepare your series
 
-*Check the series images.* Make sure the jser file points to a valid directory containing the series images (tif, jpg, zarr, etc). You can change the image directory in PyReconstruct by going to =Series= → =Images= → =Change image dir= in the menu.
+*Check the series images.* Make sure the jser file points to a valid directory containing the series images (tif, jpg, zarr, etc). You can change the image directory in PyReconstruct by going to =Series= → =Images= → =Change image dir= in the menu or by setting it directly in the jser, for example, with the json command line tool =jq=:
+
+#+BEGIN_SRC shell
+example_series=~/my_series.jser
+temp_file=$(mktemp)
+jq '.series.src_dir = "~/new_image_dir"' $example_series > $temp_file
+mv $temp_file $example_series
+#+END_SRC
 
 *Add objects to groups.* Object groups in PyReconstruct can be converted to labels in zarrs. Assign objects in PyReconstruct to an object group by opening the object list (Ctrl/Cmd O). Right click on each object and add to a group. For example, select all dendrites, right click, and assign to a new group named "dendrites". 
 
 ** Export to zarr
 
-The command to export to zarr is =ng-create-zarr=. View its options and arguments by passing the =--help= flag:
+The command to export to zarr is =ng-create-zarr=. View its options and arguments:
 
 #+BEGIN_SRC shell
-#conda activate pyrecon_dev  # make sure the environment is active
 ng-create-zarr --help
 #+END_SRC
 
-This command takes a single argument, the filepath to the jser file you would like to export as a zarr, and accepts multiple options.
+This command takes a single argument, the filepath to the jser file to export as a zarr, and accepts multiple options.
 
 For example, the following command exports a series in ~my_series.jser~ to zarr and creates labels for all objects in the group ~dendrites~.
 
@@ -93,6 +99,17 @@ ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites spines
 #+END_SRC
 
 Omitting the =--groups= flag will produce a zarr that only includes the series images.
+
+*** Specify output path
+
+By default, the zarr will placed in the directory containing the jser and named according to its window (i.e., bounding box): ~data-<window>~.
+
+You can specify an output path with the =--output= flag:
+
+#+BEGIN_SRC shell
+# Name zarr "my_zarr" and place in home diectory
+ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites --output ~/my_zarr
+#+END_SRC
 
 *** Change default padding
 
