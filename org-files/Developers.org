@@ -1,7 +1,7 @@
 #+EXPORT_FILE_NAME: ../Developers.md
 #+OPTIONS: toc:nil
 
-The developer version integrates tracing contours in PyReconstruct with ongoing machine-guided segmentation efforts in our lab. This version allows you to export images and contours via the command line as labeled zarrs that can be viewed in Neuroglancer, which is included.
+The developer version in PyReconstruct integrates tracing contours with ongoing machine-guided segmentation efforts in our lab. You can export images and contours via the command line as labeled zarrs that can be viewed in [[https://github.com/google/neuroglancer][Neuroglancer]], which is included.
 
 Currently, the developer version is available in Linux/macOS, but can be run through WSL (Windows Subsystem for Linux) in Windows 11.
 
@@ -9,7 +9,7 @@ Currently, the developer version is available in Linux/macOS, but can be run thr
 
 * Set up / install
 
-Before setting up the developer version of PyReconstruct, make sure you have =git=, =make=, and =conda=.
+Make sure you have =git=, =make=, and =conda= before setting up this version of PyReconstruct.
 
 Clone the repo and change your working directory:
 
@@ -18,7 +18,7 @@ git clone https://github.com/synapseweb/PyReconstruct
 cd PyReconstruct/dev
 #+END_SRC
 
-Take a look at the Makefile targets (i.e., options):
+Take a look at the Makefile options:
 
 #+BEGIN_SRC shell
 make
@@ -32,14 +32,14 @@ make env
 
 (You can change the default name of the virtual environment by changing =ENV_DIR= in the ~Makefile~ before running =make env=.)
 
-~link_shell.sh~, which is executed with the above command, adds commands into your virtual environment, modifies pre- and post-environment activation hooks, and amends =sys.path= to include the repo root. To check that these scripts were linked properly, we have included a simple test command, which should produce output to the terminal. Test it by running the following:
+~link_shell.sh~, which is executed when making the environment, adds commands, modifies pre- and post-environment activation hooks, and amends =sys.path= to include the repo root. To check that these scripts were linked properly during the process of making the environment, we have included a simple test command, which should produce output to the terminal. Test it by running the following:
 
 #+BEGIN_SRC shell
 conda activate pyrecon_dev
 yas-queens
 #+END_SRC
 
-Should the above fail, make sure the virtual environment is activated and source the script manually:
+Should the above fail, make sure the virtual environment is activated and manually source the script:
 
 #+BEGIN_SRC shell
 conda activate pyrecon_dev
@@ -50,14 +50,14 @@ Finally, re-run the test command above.
 
 * Launch PyReconstruct
 
-Make sure the virtual environment is activated and run PyReconstruct:
+Make sure the virtual environment is activated and launch PyReconstruct:
 
 #+BEGIN_SRC shell
 conda activate pyrecon_dev
 PyReconstruct
 #+END_SRC
 
-=PyReconstruct= is also aliased to =pyrecon= and =pr=. (Note: =make env= will not overwrite aliases already present in your terminal.)
+(Note: =PyReconstruct= is also aliased to =pyrecon= and =pr=.  =make env= will not overwrite aliases already present in your terminal.)
 
 * Make zarrs from contours
 
@@ -65,7 +65,11 @@ Series images can be exported as zarrs and PyReconstruct object groups can be ex
 
 ** Prepare your series
 
-*Check the series images.* Make sure the jser file points to a valid directory containing the series images (tif, jpg, zarr, etc). You can change the image directory in PyReconstruct by going to =Series= → =Images= → =Change image dir= in the menu or by setting it directly in the jser, for example, with the json command line tool =jq=:
+*Check your series images.*
+
+Make sure your jser file points to a valid directory containing series images (tif, jpg, zarr, etc). You can change the image directory in PyReconstruct by going to =Series= → =Images= → =Change image dir= in the menu.
+
+You can also set the image directory directly in the jser, for example, with the json command line tool =jq=:
 
 #+BEGIN_SRC shell
 example_series=~/my_series.jser
@@ -74,7 +78,9 @@ jq '.series.src_dir = "~/new_image_dir"' $example_series > $temp_file
 mv $temp_file $example_series
 #+END_SRC
 
-*Add objects to groups.* Object groups in PyReconstruct can be converted to labels in zarrs. Assign objects in PyReconstruct to an object group by opening the object list (Ctrl/Cmd O). Right click on each object and add to a group. For example, select all dendrites, right click, and assign to a new group named "dendrites". 
+*Add objects to groups.*
+
+Object groups in PyReconstruct can be converted to labels in zarrs. Assign objects in PyReconstruct to an object group by opening the object list (Ctrl/Cmd O). Right click on each object and add to a group. For example, select all dendrites, right click, and assign to a new group named "dendrites".
 
 ** Export to zarr
 
@@ -84,25 +90,25 @@ The command to export to zarr is =ng-create-zarr=. View its options and argument
 ng-create-zarr --help
 #+END_SRC
 
-This command takes a single argument, the filepath to the jser file to export as a zarr, and accepts multiple options.
+This command takes a single argument, the filepath to the jser, and accepts multiple options.
 
-For example, the following command exports a series in ~my_series.jser~ to zarr and creates labels for all objects in the group ~dendrites~.
+For example, the following exports ~my_series.jser~ to zarr and creates a label for all objects in the group ~dendrites~.
 
 #+BEGIN_SRC shell
 ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites
 #+END_SRC
 
-You can also export multiple groups, for example, ~dendrites~ and ~spines~, assuming the groups exist in the jser file.
+You can also export multiple groups as labels, assuming the groups exist in the jser file.
 
 #+BEGIN_SRC shell
 ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites spines
 #+END_SRC
 
-Omitting the =--groups= flag will produce a zarr that only includes the series images.
+Omitting the =--groups= flag will produce a zarr with no labels.
 
 *** Specify output path
 
-By default, the zarr will placed in the directory containing the jser and named according to its window (i.e., bounding box): ~data-<window>~.
+By default, the zarr will be exported to the directory containing the jser and named according to its window, in other words, its bounding box: ~data-<window>~.
 
 You can specify an output path with the =--output= flag:
 
@@ -115,9 +121,11 @@ ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites --output ~/
 
 =ng-create-zarr= will export a zarr delimited by a bounding box that includes all objects in each of the specified groups. The zarr will contain as many sections as the objects appear on.
 
-Contours are generally drawn along the middle of the plasma membrane, and creating a bounding box based on the contours alone would result in a zarr with objects whose membranes are cut off. 
+Contours are generally drawn along the middle of the plasma membrane, and creating a bounding box based on the contours alone would result in a zarr with partial membranes. To get around this, a 50-pixel padding is added around group objects.
 
-To get around this, a 50-pixel padding is added to make sure membranes are exported to the zarr in their entirety.
+#+html: <p align="center">
+#+html: <img src="assets/padding-example.png" width="500px">
+#+html: </p>
 
 The default padding can be changed with the =--padding= flag:
 
@@ -131,18 +139,24 @@ ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites spines --pa
 
 *** Change default voxel magnification
 
-Voxel dimension in z is determined by the section thickness of the series, and by default, =ng-create-zarr= will export a zarr with a voxel magnification of 0.008 μm in x and y. This can be changed by using the =--mag= flag:
+Voxel dimension in z is determined by the section thickness of the series, and by default, =ng-create-zarr= will export a zarr with a voxel magnification of 0.008 μm in x and y. This can be changed with the =--mag= flag:
 
 #+BEGIN_SRC shell
 # Export a zarr with voxels at 0.004 x 0.004 μm in x and y
 ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites spines --mag 0.004
 #+END_SRC
 
-* Use TOML for config
-
-<blah...>
-
 * View zarrs in Neuroglancer
 
-<blah blah blah...>
+To view your exported zarr, Neuroglancer has been bundled with the developer version of PyReconstruct:
+
+#+BEGIN_SRC shell
+ng-view-zarr my_series.zarr
+#+END_SRC
+
+Once generated, the link can be opened in your browser. Do not close the interactive python session until you're done viewing the zarr.
+
+* Use TOML for config
+
+Coming soon...
 
