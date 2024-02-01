@@ -5,18 +5,20 @@ Currently, the developer version is available in Linux/macOS, but can be run thr
 
 # Table of Contents
 
-1.  [Set up / install](#org896c582)
-2.  [Launch PyReconstruct](#org6d368b1)
-3.  [Make zarrs from contours](#org4910c4c)
-4.  [View zarrs in Neuroglancer](#org1ad1779)
-5.  [Use TOML for config](#orgb47f7b9)
+1.  [Set up / install](#orgee87add)
+2.  [Launch PyReconstruct](#org829e647)
+3.  [Make zarrs from contours](#orgeb2cfb2)
+4.  [View zarrs in Neuroglancer](#org4d0af8c)
+5.  [Use TOML for config](#orgdafd31c)
 
 
-<a id="org896c582"></a>
+<a id="orgee87add"></a>
 
 # Set up / install
 
-Make sure you have `git`, `make`, and `conda` before setting up this version of PyReconstruct.
+Make sure you have `git`, `gcc`, `make`, and `conda` before setting up this version of PyReconstruct.
+
+(In macOS, [Homebrew](https://brew.sh/) is an easy-to-use tool for installing these packages. For example, installing gcc with Homebrew is as as simple as `homebrew install gcc`.)
 
 Clone the repo and change your working directory:
 
@@ -31,7 +33,7 @@ Create the environment:
 
     make env
 
-(You can change the default name of the virtual environment by changing `ENV_DIR` in the `Makefile` before running `make env`.)
+(You can change the default name of the virtual environment by modifying `ENV_DIR` in the `Makefile` before running `make env`.)
 
 `link_shell.sh`, which is executed when making the environment, adds commands, modifies pre- and post-environment activation hooks, and amends `sys.path` to include the repo root. To check that these scripts were linked properly during the process of making the environment, we have included a simple test command, which should produce output to the terminal. Test it by running the following:
 
@@ -46,11 +48,11 @@ Should the above fail, make sure the virtual environment is activated and manual
 Finally, re-run the test command above.
 
 
-<a id="org6d368b1"></a>
+<a id="org829e647"></a>
 
 # Launch PyReconstruct
 
-Make sure the virtual environment is activated and launch PyReconstruct:
+Activate the virtual environment and launch PyReconstruct:
 
     conda activate pyrecon_dev
     PyReconstruct
@@ -58,18 +60,24 @@ Make sure the virtual environment is activated and launch PyReconstruct:
 (Note: `PyReconstruct` is also aliased to `pyrecon` and `pr`.  `make env` will not overwrite aliases already present in your terminal.)
 
 
-<a id="org4910c4c"></a>
+<a id="orgeb2cfb2"></a>
 
 # Make zarrs from contours
 
-Series images can be exported as zarrs and PyReconstruct object groups can be exported as labels. The resulting zarr can then be viewed in Neuroglancer.
+Series images can be exported as zarrs with labels representing PyReconstruct object groups. Exported zarrs are compatible with Neuroglancer. The steps below walk you through creating a zarr from a jser file.
 
 
 ## Prepare your series
 
 **Check your series images.**
 
-Make sure your jser file points to a valid directory containing series images (tif, jpg, zarr, etc). You can change the image directory in PyReconstruct by going to `Series` → `Images` → `Change image dir` in the menu.
+Make sure the jser for your series points to a valid directory containing series images (tif, jpg, zarr, etc). You can change the image directory in PyReconstruct by going to `Series` → `Images` → `Find/change image directory` in the menu.
+
+<p align="center">
+
+<img src="assets/find-image-dir.gif">
+
+</p>
 
 You can also set the image directory directly in the jser, for example, with the json command line tool `jq`:
 
@@ -80,7 +88,13 @@ You can also set the image directory directly in the jser, for example, with the
 
 **Add objects to groups.**
 
-Object groups in PyReconstruct can be converted to labels in zarrs. Assign objects in PyReconstruct to an object group by opening the object list (Ctrl/Cmd O). Right click on each object and add to a group. For example, select all dendrites, right click, and assign to a new group named "dendrites".
+Object groups in PyReconstruct can be converted to labels in zarrs. Assign objects in PyReconstruct to an object group by opening the object list (`Lists` → `Object list`, shortcut: `Ctrl/Cmd+Shift+O`). Right click on each object and add to a group. For example, select all dendrites, right click, and assign to a new group named "dendrites".
+
+<p align="center">
+
+<img src="assets/object-groups-add.gif">
+
+</p>
 
 
 ## Export to zarr
@@ -104,19 +118,19 @@ Omitting the `--groups` flag will produce a zarr with no labels.
 
 ### Specify output path
 
-By default, the zarr will be exported to the directory containing the jser and named according to its window, in other words, its bounding box: `data-<window>`.
+By default, the zarr is exported to the directory containing the jser file and is named according to its window, in other words, its bounding box: `data-<window>`.
 
 You can specify an output path with the `--output` flag:
 
     # Name zarr "my_zarr" and place in home diectory
-    ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites --output ~/my_zarr
+    ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites --output ~/exported_zarr
 
 
 ### Change default padding
 
 `ng-create-zarr` will export a zarr delimited by a bounding box that includes all objects in each of the specified groups. The zarr will contain as many sections as the objects appear on.
 
-Contours are generally drawn along the middle of the plasma membrane, and creating a bounding box based on the contours alone would result in a zarr with partial membranes. To get around this, a 50-pixel padding is added around group objects.
+Contours are generally drawn along the middle of the plasma membrane, and creating a bounding box based on the contours alone would result in a zarr containing partial membranes. To get around this, a 50-pixel padding is added by default around group objects.
 
 <p align="center">
 
@@ -140,8 +154,10 @@ Voxel dimension in z is determined by the section thickness of the series, and b
     # Export a zarr with voxels at 0.004 x 0.004 μm in x and y
     ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites spines --mag 0.004
 
+(Note that the value supplied to `--mag` only affects the resolution in x and y of the exported zarr. It does not represent magnification of the images used in PyReconstruct.)
 
-<a id="org1ad1779"></a>
+
+<a id="org4d0af8c"></a>
 
 # View zarrs in Neuroglancer
 
@@ -152,7 +168,7 @@ To view your exported zarr, Neuroglancer has been bundled with the developer ver
 Once generated, the link can be opened in your browser. Do not close the interactive python session until you're done viewing the zarr.
 
 
-<a id="orgb47f7b9"></a>
+<a id="orgdafd31c"></a>
 
 # Use TOML for config
 
