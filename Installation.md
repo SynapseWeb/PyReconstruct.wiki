@@ -1,29 +1,27 @@
 PyReconstruct can be installed on just about any major operating system. We recommend installing PyReconstruct into a virtual environment managed by `Conda`, and this page walks you through that process.
 
-PyReconstruct is undergoing heavy development at the time of writing this guide, and these instructions may change. Let us know if you have any questions or if something isn't working as expected.
+PyReconstruct is undergoing heavy development at the time of writing this guide, and these instructions will likely change over time. Please let us know if you have any questions or if something isn't working as expected.
 
 
 # Table of Contents
 
-1.  [Install with Conda](#org2de5a66)
-2.  [Launch PyReconstruct](#org0574728)
-3.  [Update PyReconstruct](#org6c273ae)
-4.  [Uninstall PyReconstruct](#orge976b45)
-5.  [Development version](#org6601c51)
+1.  [Install with Conda](#org05059b3)
+2.  [Launch PyReconstruct](#org308061e)
+3.  [Update PyReconstruct](#orgcf8bb29)
+4.  [Uninstall PyReconstruct](#org8588c56)
+5.  [Development version](#org500deb6)
 
 
-<a id="org2de5a66"></a>
+<a id="org05059b3"></a>
 
 # Install with Conda
 
-Installing PyReconstruct with the Conda package manager is convenient, since you won't need to deal with installing PyReconstruct's dependencies, nor will you have to worry about which version of Python your machine is running.
+Installing PyReconstruct with the Conda package manager is convenient, and you won't need to deal with installing dependencies.
 
 
 ## 1. Install Conda
 
-If you do not already have Conda on your machine, follow the [instructions on the Conda website](https://conda.io/projects/conda/en/latest/user-guide/install/index.html) to install it.
-
-We suggest installing `Miniconda`, a slimmed down version of the Conda package manager, and selecting the default options during the installation process.
+If you do not already have Conda on your machine, follow the [install instructions on their website](https://conda.io/projects/conda/en/latest/user-guide/install/index.html). We suggest installing `Miniconda`, a slimmed down version of the Conda package manager, and selecting the default options during the installation process.
 
 
 ## 2. Open a terminal
@@ -32,62 +30,70 @@ We suggest installing `Miniconda`, a slimmed down version of the Conda package m
 
 -   macOS/Linux: Search for `terminal`.
 
-You should see `(base)` appear before the terminal prompt, indicating that Conda is active and you are in the "base" environment. (If you do not see `(base)`, please refer back to the Conda website on how to initialize Conda.)
+You should see `(base)` appear before the terminal prompt, indicating that the base Conda environment is active. (Please refer back to the Conda website on how to initialize Conda if you do not see `(base)` before your prompt.)
 
 
 ### Note for macOS/Linux users
 
-You may not want the base environment always active when opening a terminal. (This can, in some cases, cause problems.) To make sure the base environment is not automatically activated when opening a terminal, simply run the following command:
+You may not want the base environment automatically activated when opening a terminal, as this can, in some cases, cause problems. To change the default behavior, simply run the following command:
 
-`conda config --set auto_activate_base false`
+    conda config --set auto_activate_base false
 
 You can subsequently activate the base environment by running `conda activate`.
 
 
 ## 3. Create a virtual environment
 
-Create a new virtual environment named "harris" that includes Python 3.11 by running the following command:
+Create a new virtual environment named "harris" that includes `Python 3.11` and `git` by running the following command:
 
-`conda create -n harris python=3.11 git`
+    conda create -n harris python=3.11 git
 
-Note: You can name the virtual environment anything you'd like; however, be sure to change the commands that follow with the correct environment name.
+If you already have `git`, you can remove it from the above command.
+
+Note: You can name the virtual environment anything you'd like; however, be sure to change its name the commands that follow.
 
 
-<a id="org48f235f"></a>
+<a id="org00dd34d"></a>
 
 ## 4. Activate the virtual environment
 
-Active the virtual environment by running the following command: `conda activate harris`
+Active the virtual environment by running the following command:
 
-`(base)` should now be changed to `(harris)`, indicating the virtual environment named "harris" is now active in your current terminal.
+    conda activate harris
+
+`(base)` should now be changed to `(harris)`, indicating the virtual environment is now active in your current terminal.
 
 
 ## 5. Install PyReconstruct
 
 Install PyReconstruct into the virtual environment by running the following command:
 
-`pip install git+https://github.com/synapseweb/pyreconstruct`
+    pip install git+https://github.com/synapseweb/pyreconstruct
 
 (Note: If you get an error warning you that pip is not installed, install it by running the following command: `conda install pip`. Then try pip installing PyReconstruct again using the above command.)
 
 
-<a id="org0574728"></a>
+<a id="org308061e"></a>
 
 # Launch PyReconstruct
 
-With the virtual environment active (see install instructions on how to activate the virtual environment with [Conda](#org48f235f)), launch PyReconstruct by running the following command: `PyReconstruct`
+With the virtual environment active (see install instructions on how to activate the virtual environment with [Conda](#org00dd34d)), launch PyReconstruct by running the following command:
+
+    PyReconstruct
 
 (Note the first time launching PyReconstruct might take up to a minute depending on your system. Subsequently launching the application should be quicker.)
 
 
-<a id="org6c273ae"></a>
+<a id="orgcf8bb29"></a>
 
 # Update PyReconstruct
 
-To update PyReconstruct, make sure the virtual environment is activated and run the following command: `PyReconstruct --update`
+To update PyReconstruct, make sure the virtual environment is activated and run the following command:
+
+    PyReconstruct --update
 
 
-<a id="orge976b45"></a>
+<a id="org8588c56"></a>
 
 # Uninstall PyReconstruct
 
@@ -95,14 +101,14 @@ Uninstalling PyReconstruct is as easy as deleting the virtual environment from y
 
 If you installed PyReconstruct with `Conda`, delete the virtual environment named `harris` using the following command:
 
-`conda remove -n harris --all`
+    conda remove -n harris --all
 
 Remember to substitute the proper name for the virtual environment if it is something other than `harris`.
 
 (If you would like to completely uninstall `Conda` from your machine, please follow the [uninstall instructions](https://docs.anaconda.com/free/anaconda/install/uninstall/) on the Conda website.)
 
 
-<a id="org6601c51"></a>
+<a id="org500deb6"></a>
 
 # Development version
 
