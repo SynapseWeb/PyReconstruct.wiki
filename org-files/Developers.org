@@ -116,14 +116,24 @@ ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites spines
 
 Omitting the =--groups= flag will produce a zarr with no labels.
 
-*** Specify output path
+Images are exported to a zarr dataset named =raw= and groups are exported as datasets named =labels_<group>=.
 
-By default, the zarr is exported to the directory containing the jser file and is named according to its window, in other words, its bounding box: ~data-<window>~.
+*** Working on remote servers
 
-You can specify an output path with the =--output= flag:
+Note: The above commands might fail on display-less systems, for example, if you are attempting to convert series to zarrs on remote servers. To get around this, simply set the QT platform variable to "offscreen".
 
 #+BEGIN_SRC shell
-# Name zarr "my_zarr" and place in home diectory
+QT_QPA_PLATFORM=offscreen ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites
+#+END_SRC
+
+*** Specify output path
+
+By default, the zarr is exported to the directory containing the jser file and is named according to its window (in other words, its bounding box): ~data-<window>~.
+
+You can specify an output path using the =--output= flag:
+
+#+BEGIN_SRC shell
+# Export zarr named "exported_zarr" to home directory
 ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites --output ~/exported_zarr
 #+END_SRC
 
@@ -147,7 +157,20 @@ ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites spines --pa
 ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites spines --padding 0
 #+END_SRC
 
-*** Change default voxel magnification
+*** Include all available tissue
+
+You can also create a zarr using all available tissue using the =--max_tissue= flag. This will create a zarr bounded by the minimum and maximum x and y values of all images in the stack. All available sections are included in the zarr; however, we assume section 0 includes a calibration grid, which is excluded by default.
+
+#+BEGIN_SRC shell
+# Use all imaged tissue
+ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites spines --max_tissue
+#+END_SRC
+
+#+html: <p align="center">
+#+html: <img src="assets/max_tissue-example.png" width="500px">
+#+html: </p>
+
+*** Change default voxel magnification :noexport:
 
 Voxel dimension in z is determined by the section thickness of the series, and by default, =ng-create-zarr= will export a zarr with a voxel magnification of 0.008 μm in x and y. This can be changed with the =--mag= flag:
 
@@ -168,7 +191,23 @@ ng-view-zarr my_series.zarr
 
 Once generated, the link can be opened in your browser. Do not close the interactive python session until you're done viewing the zarr.
 
-* Use TOML for config
+You can also specify datasets using the =neuroglancer= command:
+
+#+BEGIN_SRC shell
+neuroglancer -f ~/my_series.zarr -d raw labels_dendrites
+#+END_SRC
+
+Be aware that a trailing slash after the zarr filepath is problematic with this command.
+
+#+BEGIN_SRC shell
+# No trailing slash after filepath: Works great!
+neuroglancer -f ~/my_series.zarr -d raw labels_dendrites
+
+# Trailing slash after filepath: Will cause you to rip your hair out.
+neuroglancer -f ~/my_series.zarr/ -d raw labels_dendrites
+#+END_SRC
+
+* Use TOML for config :noexport:
 
 Coming soon...
 

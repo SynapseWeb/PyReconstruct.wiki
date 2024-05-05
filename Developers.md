@@ -5,14 +5,13 @@ Currently, the developer version is available in Linux/macOS, but can be run thr
 
 # Table of Contents
 
-1.  [Set up / install](#orgee87add)
-2.  [Launch PyReconstruct](#org829e647)
-3.  [Make zarrs from contours](#orgeb2cfb2)
-4.  [View zarrs in Neuroglancer](#org4d0af8c)
-5.  [Use TOML for config](#orgdafd31c)
+1.  [Set up / install](#org44cc018)
+2.  [Launch PyReconstruct](#orgb96fa3c)
+3.  [Make zarrs from contours](#org174e869)
+4.  [View zarrs in Neuroglancer](#orga693b8f)
 
 
-<a id="orgee87add"></a>
+<a id="org44cc018"></a>
 
 # Set up / install
 
@@ -48,7 +47,7 @@ Should the above fail, make sure the virtual environment is activated and manual
 Finally, re-run the test command above.
 
 
-<a id="org829e647"></a>
+<a id="orgb96fa3c"></a>
 
 # Launch PyReconstruct
 
@@ -60,7 +59,7 @@ Activate the virtual environment and launch PyReconstruct:
 (Note: `PyReconstruct` is also aliased to `pyrecon` and `pr`.  `make env` will not overwrite aliases already present in your terminal.)
 
 
-<a id="orgeb2cfb2"></a>
+<a id="org174e869"></a>
 
 # Make zarrs from contours
 
@@ -115,14 +114,23 @@ You can also export multiple groups as labels, assuming the groups exist in the 
 
 Omitting the `--groups` flag will produce a zarr with no labels.
 
+Images are exported to a zarr dataset named `raw` and groups are exported as datasets named `labels_<group>`.
+
+
+### Working on remote servers
+
+Note: The above commands might fail on display-less systems, for example, if you are attempting to convert series to zarrs on remote servers. To get around this, simply set the QT platform variable to "offscreen".
+
+    QT_QPA_PLATFORM=offscreen ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites
+
 
 ### Specify output path
 
-By default, the zarr is exported to the directory containing the jser file and is named according to its window, in other words, its bounding box: `data-<window>`.
+By default, the zarr is exported to the directory containing the jser file and is named according to its window (in other words, its bounding box): `data-<window>`.
 
-You can specify an output path with the `--output` flag:
+You can specify an output path using the `--output` flag:
 
-    # Name zarr "my_zarr" and place in home diectory
+    # Export zarr named "exported_zarr" to home directory
     ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites --output ~/exported_zarr
 
 
@@ -147,17 +155,21 @@ The default padding can be changed with the `--padding` flag:
     ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites spines --padding 0
 
 
-### Change default voxel magnification
+### Include all available tissue
 
-Voxel dimension in z is determined by the section thickness of the series, and by default, `ng-create-zarr` will export a zarr with a voxel magnification of 0.008 μm in x and y. This can be changed with the `--mag` flag:
+You can also create a zarr using all available tissue using the `--max_tissue` flag. This will create a zarr bounded by the minimum and maximum x and y values of all images in the stack. All available sections are included in the zarr; however, we assume section 0 includes a calibration grid, which is excluded by default.
 
-    # Export a zarr with voxels at 0.004 x 0.004 μm in x and y
-    ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites spines --mag 0.004
+    # Use all imaged tissue
+    ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites spines --max_tissue
 
-(Note that the value supplied to `--mag` only affects the resolution in x and y of the exported zarr. It does not represent magnification of the images used in PyReconstruct.)
+<p align="center">
+
+<img src="assets/max_tissue-example.png" width="500px">
+
+</p>
 
 
-<a id="org4d0af8c"></a>
+<a id="orga693b8f"></a>
 
 # View zarrs in Neuroglancer
 
@@ -167,10 +179,15 @@ To view your exported zarr, Neuroglancer has been bundled with the developer ver
 
 Once generated, the link can be opened in your browser. Do not close the interactive python session until you're done viewing the zarr.
 
+You can also specify datasets using the `neuroglancer` command:
 
-<a id="orgdafd31c"></a>
+    neuroglancer -f ~/my_series.zarr -d raw labels_dendrites
 
-# Use TOML for config
+Be aware that a trailing slash after the zarr filepath is problematic with this command.
 
-Coming soon&#x2026;
+    # No trailing slash after filepath: Works great!
+    neuroglancer -f ~/my_series.zarr -d raw labels_dendrites
+    
+    # Trailing slash after filepath: Will cause you to rip your hair out.
+    neuroglancer -f ~/my_series.zarr/ -d raw labels_dendrites
 
