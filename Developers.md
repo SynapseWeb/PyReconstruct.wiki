@@ -5,13 +5,13 @@ Currently, the developer version is available in Linux/macOS, but can be run thr
 
 # Table of Contents
 
-1.  [Set up / install](#org44cc018)
-2.  [Launch PyReconstruct](#orgb96fa3c)
-3.  [Make zarrs from contours](#org174e869)
-4.  [View zarrs in Neuroglancer](#orga693b8f)
+1.  [Set up / install](#orgba178e8)
+2.  [Launch PyReconstruct](#org4d397dd)
+3.  [Make zarrs from contours](#orgd3c6a9c)
+4.  [View zarrs in Neuroglancer](#org7b7ed7c)
 
 
-<a id="org44cc018"></a>
+<a id="orgba178e8"></a>
 
 # Set up / install
 
@@ -47,7 +47,7 @@ Should the above fail, make sure the virtual environment is activated and manual
 Finally, re-run the test command above.
 
 
-<a id="orgb96fa3c"></a>
+<a id="org4d397dd"></a>
 
 # Launch PyReconstruct
 
@@ -59,7 +59,7 @@ Activate the virtual environment and launch PyReconstruct:
 (Note: `PyReconstruct` is also aliased to `pyrecon` and `pr`.  `make env` will not overwrite aliases already present in your terminal.)
 
 
-<a id="org174e869"></a>
+<a id="orgd3c6a9c"></a>
 
 # Make zarrs from contours
 
@@ -112,14 +112,14 @@ You can also export multiple groups as labels, assuming the groups exist in the 
 
     ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites spines
 
-Omitting the `--groups` flag will produce a zarr with no labels.
-
 Images are exported to a zarr dataset named `raw` and groups are exported as datasets named `labels_<group>`.
+
+Omitting the `--groups` flag will produce a zarr with no labels.
 
 
 ### Working on remote servers
 
-Note: The above commands might fail on display-less systems, for example, if you are attempting to convert series to zarrs on remote servers. To get around this, simply set the QT platform variable to "offscreen".
+Note: The above commands might fail on display-less systems, for example, if you are attempting to convert series to zarrs on remote servers. To get around this, simply set the QT platform variable to `offscreen`.
 
     QT_QPA_PLATFORM=offscreen ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites
 
@@ -157,7 +157,7 @@ The default padding can be changed with the `--padding` flag:
 
 ### Include all available tissue
 
-You can also create a zarr using all available tissue using the `--max_tissue` flag. This will create a zarr bounded by the minimum and maximum x and y values of all images in the stack. All available sections are included in the zarr; however, we assume section 0 includes a calibration grid, which is excluded by default.
+You can also create a zarr using all available tissue using the `--max_tissue` flag. This will create a zarr bounded by the minimum and maximum x and y values of all images in the stack. All available sections are included in the zarr; however, we assume section 0 includes a calibration grid, which is excluded by default from the exported volume.
 
     # Use all imaged tissue
     ng-create-zarr ~/zarr_me_up_scotty/my_series.jser --groups dendrites spines --max_tissue
@@ -169,7 +169,7 @@ You can also create a zarr using all available tissue using the `--max_tissue` f
 </p>
 
 
-<a id="orga693b8f"></a>
+<a id="org7b7ed7c"></a>
 
 # View zarrs in Neuroglancer
 
@@ -177,7 +177,7 @@ To view your exported zarr, Neuroglancer has been bundled with the developer ver
 
     ng-view-zarr my_series.zarr
 
-Once generated, the link can be opened in your browser. Do not close the interactive python session until you're done viewing the zarr.
+Once generated, the link can be opened in your browser. Do not close the interactive Python session until you're done viewing the zarr.
 
 You can also specify datasets using the `neuroglancer` command:
 

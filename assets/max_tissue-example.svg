@@ -26,18 +26,42 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
-     inkscape:zoom="1.5643458"
-     inkscape:cx="232.3655"
-     inkscape:cy="132.6433"
-     inkscape:window-width="1920"
-     inkscape:window-height="1200"
+     inkscape:zoom="1.8109258"
+     inkscape:cx="417.74213"
+     inkscape:cy="250.4244"
+     inkscape:window-width="3840"
+     inkscape:window-height="2106"
      inkscape:window-x="0"
-     inkscape:window-y="0"
+     inkscape:window-y="25"
      inkscape:window-maximized="1"
      inkscape:current-layer="layer1"
      showgrid="false" />
   <defs
      id="defs1">
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect18"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
+    <inkscape:path-effect
+       effect="bspline"
+       id="path-effect4"
+       is_visible="true"
+       lpeversion="1.3"
+       weight="33.333333"
+       steps="2"
+       helper_size="0"
+       apply_no_weight="true"
+       apply_with_weight="true"
+       only_selected="false"
+       uniform="false" />
     <inkscape:path-effect
        effect="bspline"
        id="path-effect16"
@@ -349,7 +373,7 @@
        x="18.753754"
        y="45.535915" />
     <rect
-       style="fill:#00ffff;fill-opacity:0.0931235;stroke:#666666;stroke-width:0.191977;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none;stroke-dashoffset:0"
+       style="fill:#000000;fill-opacity:0.52989459;stroke:#666666;stroke-width:0.191977;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none;stroke-dashoffset:0"
        id="rect5"
        width="88.112778"
        height="83.380028"
@@ -475,38 +499,43 @@
     <text
        xml:space="preserve"
        style="font-weight:bold;font-size:3.175px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';font-variation-settings:normal;text-align:center;letter-spacing:-0.100542px;text-anchor:middle;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.1;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4.2;stroke-dasharray:0.4, 0.799999;stroke-dashoffset:0;stroke-opacity:1"
-       x="142.3782"
-       y="58.468193"
+       x="31.201559"
+       y="85.680626"
        id="text33"><tspan
          sodipodi:role="line"
          id="tspan33"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Arial;-inkscape-font-specification:Arial;fill:#000000;stroke:none;stroke-width:0.1"
-         x="142.32793"
-         y="58.468193">Zarr</tspan></text>
+         x="31.201559"
+         y="85.680626">Exported</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Arial;-inkscape-font-specification:Arial;fill:#000000;stroke:none;stroke-width:0.1"
+         x="31.151287"
+         y="88.855629"
+         id="tspan21">Zarr</tspan></text>
     <path
        style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.1;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4.2;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
-       d="m 100.75557,64.77242 c 3.47702,0.633834 6.95403,1.267665 10.43105,1.901499"
+       d="m 107.88244,66.16854 c 1.00883,0.171418 2.01766,0.342837 3.02649,0.514255"
        id="path35-3"
        inkscape:path-effect="#path-effect35-7"
-       inkscape:original-d="m 100.75557,64.77242 c 3.47702,0.633833 6.95403,1.267666 10.43105,1.901499"
-       transform="translate(27.007004,-9.7948601)"
+       inkscape:original-d="m 107.88244,66.16854 c 1.00883,0.171418 2.01766,0.342836 3.02649,0.514255"
+       transform="translate(-72.346124,21.60082)"
        sodipodi:nodetypes="cc" />
     <text
        xml:space="preserve"
        style="font-weight:bold;font-size:3.175px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';font-variation-settings:normal;text-align:center;letter-spacing:-0.100542px;text-anchor:middle;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.1;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4.2;stroke-dasharray:0.4, 0.799999;stroke-dashoffset:0;stroke-opacity:1"
-       x="142.34488"
-       y="65.390518"
+       x="142.21864"
+       y="66.639153"
        id="text10"><tspan
          sodipodi:role="line"
-         id="tspan10"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Arial;-inkscape-font-specification:Arial;fill:#000000;stroke:none;stroke-width:0.1"
-         x="142.34488"
-         y="65.390518">Serial</tspan><tspan
+         x="142.21864"
+         y="66.639153"
+         id="tspan11">Imaged</tspan><tspan
          sodipodi:role="line"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Arial;-inkscape-font-specification:Arial;fill:#000000;stroke:none;stroke-width:0.1"
-         x="142.2946"
-         y="68.565521"
-         id="tspan11">Images</tspan></text>
+         x="142.16837"
+         y="69.814156"
+         id="tspan4">Tissue</tspan></text>
     <path
        style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.1;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4.2;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
        d="m 100.75557,64.77242 c 3.95915,0.800106 7.91828,1.600207 11.87743,2.400313"
@@ -523,5 +552,33 @@
        inkscape:original-d="m 100.75557,64.77242 c 3.50272,-1.372197 7.00544,-2.744394 10.50817,-4.116591"
        transform="translate(25.089604,6.2105248)"
        sodipodi:nodetypes="cc" />
+    <path
+       id="rect10"
+       style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.1;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:none;stroke-dashoffset:0;font-variation-settings:normal;vector-effect:none;stroke-miterlimit:4.2;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
+       d="m 41.138711,134.00759 h -2.619988 v -83.380027 0 l 2.619989,10e-7" />
+    <path
+       style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.1;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4.2;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       d="m 100.75557,64.77242 c 3.0852,0.584136 6.17039,1.168269 9.25559,1.752405"
+       id="path13"
+       inkscape:path-effect="#path-effect18"
+       inkscape:original-d="m 100.75557,64.77242 c 3.0852,0.584136 6.17039,1.168269 9.25559,1.752405"
+       transform="translate(26.399925,-10.074203)"
+       sodipodi:nodetypes="cc" />
+    <text
+       xml:space="preserve"
+       style="font-weight:bold;font-size:3.175px;line-height:1;font-family:Arial;-inkscape-font-specification:'Arial Bold';font-variation-settings:normal;text-align:center;letter-spacing:-0.100542px;text-anchor:middle;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.1;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4.2;stroke-dasharray:0.4, 0.799999;stroke-dashoffset:0;stroke-opacity:1"
+       x="142.21864"
+       y="56.509464"
+       id="text19"><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Arial;-inkscape-font-specification:Arial;fill:#000000;stroke:none;stroke-width:0.1"
+         x="142.21864"
+         y="56.509464"
+         id="tspan19">Black</tspan><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Arial;-inkscape-font-specification:Arial;fill:#000000;stroke:none;stroke-width:0.1"
+         x="142.16837"
+         y="59.684464"
+         id="tspan20">Space</tspan></text>
   </g>
 </svg>
