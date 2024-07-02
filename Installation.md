@@ -5,14 +5,14 @@ PyReconstruct is undergoing heavy development at the time of writing this guide,
 
 # Table of Contents
 
-1.  [Install with Conda](#orgd927362)
-2.  [Launch PyReconstruct](#orgd475391)
-3.  [Update PyReconstruct](#org665c251)
-4.  [Uninstall PyReconstruct](#org2c1fc13)
-5.  [Development version](#org6d78e70)
+1.  [Install with Conda](#org4990690)
+2.  [Launch PyReconstruct](#orgd40e18b)
+3.  [Update PyReconstruct](#org20b01e1)
+4.  [Uninstall PyReconstruct](#orgbc62d31)
+5.  [Development version](#org0e1fe4e)
 
 
-<a id="orgd927362"></a>
+<a id="org4990690"></a>
 
 # Install with Conda
 
@@ -53,11 +53,11 @@ If you already have `git`, you can remove it from the above command.
 Note: You can name the virtual environment anything you'd like; however, be sure to change its name in the commands that follow.
 
 
-<a id="org4ef9c21"></a>
+<a id="orge320cca"></a>
 
 ## 4. Activate the virtual environment
 
-Active the virtual environment by running the following command:
+Activate the virtual environment by running the following command:
 
     conda activate synapses
 
@@ -66,18 +66,22 @@ Active the virtual environment by running the following command:
 
 ## 5. Install PyReconstruct
 
-Install PyReconstruct into the virtual environment by running the following command:
+Install the most recent stable version of PyReconstruct into the virtual environment by running the following command:
+
+    pip install pyreconstruct
+
+If instead you'd like bleeding-edge PyReconstruct (i.e., access to the most up-to-date changes available in GitHub), run the following:
 
     pip install git+https://github.com/synapseweb/pyreconstruct
 
 (Note: If you get an error warning you that pip is not installed, install it by running the following command: `conda install pip`. Then try pip installing PyReconstruct again using the above command.)
 
 
-<a id="orgd475391"></a>
+<a id="orgd40e18b"></a>
 
 # Launch PyReconstruct
 
-With the virtual environment active (see install instructions on how to activate the virtual environment with [Conda](#org4ef9c21)), launch PyReconstruct by running the following command:
+With the virtual environment active (see install instructions on how to activate the virtual environment with [Conda](#orge320cca)), launch PyReconstruct by running the following command:
 
     PyReconstruct
 
@@ -92,7 +96,7 @@ If after launching PyReconstruct you are warned that a particular version of `GL
     conda install -c conda-forge gcc=12.1.0  # if on Archlinux
 
 
-<a id="org665c251"></a>
+<a id="org20b01e1"></a>
 
 # Update PyReconstruct
 
@@ -101,7 +105,7 @@ To update PyReconstruct, make sure the virtual environment is activated and run 
     PyReconstruct --update
 
 
-<a id="org2c1fc13"></a>
+<a id="orgbc62d31"></a>
 
 # Uninstall PyReconstruct
 
@@ -116,7 +120,7 @@ Remember to substitute the proper name for the virtual environment if it is some
 (If you would like to completely uninstall `Conda` from your machine, please follow the [uninstall instructions](https://docs.anaconda.com/free/anaconda/install/uninstall/) on the Conda website.)
 
 
-<a id="org6d78e70"></a>
+<a id="org0e1fe4e"></a>
 
 # Development version
 

@@ -11,7 +11,7 @@ Currently, the developer version is available in Linux/macOS, but can be run thr
 
 Make sure you have =git=, =gcc=, =make=, and =conda= before setting up this version of PyReconstruct.
 
-(In macOS, [[https://brew.sh/][Homebrew]] is an easy-to-use tool for installing these packages. For example, installing gcc with Homebrew is as as simple as =homebrew install gcc=.)
+(In macOS, [[https://brew.sh/][Homebrew]] is an easy-to-use tool for installing these packages. For example, installing gcc with Homebrew is as simple as =homebrew install gcc=.)
 
 Clone the repo and change your working directory:
 

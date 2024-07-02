@@ -50,7 +50,7 @@ Note: You can name the virtual environment anything you'd like; however, be sure
 :ID:       f13d8eaa-a2f6-4b26-902e-1cb795787db1
 :END:
 
-Active the virtual environment by running the following command:
+Activate the virtual environment by running the following command:
 
 #+BEGIN_SRC shell
 conda activate synapses
@@ -63,7 +63,13 @@ conda activate synapses
 :ID:       9b4663f3-0b9c-4151-9639-3ecb1b8b47e4
 :END:
 
-Install PyReconstruct into the virtual environment by running the following command:
+Install the most recent stable version of PyReconstruct into the virtual environment by running the following command:
+
+#+BEGIN_SRC shell
+pip install pyreconstruct
+#+END_SRC
+
+If instead you'd like bleeding-edge PyReconstruct (i.e., access to the most up-to-date changes available in GitHub), run the following:
 
 #+BEGIN_SRC shell
 pip install git+https://github.com/synapseweb/pyreconstruct

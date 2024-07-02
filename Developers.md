@@ -5,19 +5,19 @@ Currently, the developer version is available in Linux/macOS, but can be run thr
 
 # Table of Contents
 
-1.  [Set up / install](#orgba178e8)
-2.  [Launch PyReconstruct](#org4d397dd)
-3.  [Make zarrs from contours](#orgd3c6a9c)
-4.  [View zarrs in Neuroglancer](#org7b7ed7c)
+1.  [Set up / install](#org1a5227f)
+2.  [Launch PyReconstruct](#org2afc708)
+3.  [Make zarrs from contours](#orgf3f3dba)
+4.  [View zarrs in Neuroglancer](#orgd510a3b)
 
 
-<a id="orgba178e8"></a>
+<a id="org1a5227f"></a>
 
 # Set up / install
 
 Make sure you have `git`, `gcc`, `make`, and `conda` before setting up this version of PyReconstruct.
 
-(In macOS, [Homebrew](https://brew.sh/) is an easy-to-use tool for installing these packages. For example, installing gcc with Homebrew is as as simple as `homebrew install gcc`.)
+(In macOS, [Homebrew](https://brew.sh/) is an easy-to-use tool for installing these packages. For example, installing gcc with Homebrew is as simple as `homebrew install gcc`.)
 
 Clone the repo and change your working directory:
 
@@ -47,7 +47,7 @@ Should the above fail, make sure the virtual environment is activated and manual
 Finally, re-run the test command above.
 
 
-<a id="org4d397dd"></a>
+<a id="org2afc708"></a>
 
 # Launch PyReconstruct
 
@@ -59,7 +59,7 @@ Activate the virtual environment and launch PyReconstruct:
 (Note: `PyReconstruct` is also aliased to `pyrecon` and `pr`.  `make env` will not overwrite aliases already present in your terminal.)
 
 
-<a id="orgd3c6a9c"></a>
+<a id="orgf3f3dba"></a>
 
 # Make zarrs from contours
 
@@ -169,7 +169,7 @@ You can also create a zarr using all available tissue using the `--max_tissue` f
 </p>
 
 
-<a id="org7b7ed7c"></a>
+<a id="orgd510a3b"></a>
 
 # View zarrs in Neuroglancer
 
