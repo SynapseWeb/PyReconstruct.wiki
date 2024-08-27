@@ -61,6 +61,15 @@ PyReconstruct
 
 (Note: =PyReconstruct= is also aliased to =pyrecon= and =pr=.  =make env= will not overwrite aliases already present in your terminal.)
 
+** In Wayland
+
+Wayland, a modern alternative to the ubiqitous X Window System, is become increasingly popular. PyReconstruct can be run under Wayland, but opening the 3D scene might cause it to crash. Get around this by lauching PyReconstruct in X. Simply set the QT platform variable to =xcb=:
+
+#+BEGIN_SRC shell
+conda activate pyrecon_dev
+QT_QPA_PLATFORM=xcb PyReconstruct
+#+END_SRC
+
 * Make zarrs from contours
 
 Series images can be exported as zarrs with labels representing PyReconstruct object groups. Exported zarrs are compatible with Neuroglancer. The steps below walk you through creating a zarr from a jser file.

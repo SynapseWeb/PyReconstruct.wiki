@@ -5,13 +5,13 @@ Currently, the developer version is available in Linux/macOS, but can be run thr
 
 # Table of Contents
 
-1.  [Set up / install](#org1a5227f)
-2.  [Launch PyReconstruct](#org2afc708)
-3.  [Make zarrs from contours](#orgf3f3dba)
-4.  [View zarrs in Neuroglancer](#orgd510a3b)
+1.  [Set up / install](#org7a57bf3)
+2.  [Launch PyReconstruct](#orgf685463)
+3.  [Make zarrs from contours](#org948cb87)
+4.  [View zarrs in Neuroglancer](#orgf059f7e)
 
 
-<a id="org1a5227f"></a>
+<a id="org7a57bf3"></a>
 
 # Set up / install
 
@@ -47,7 +47,7 @@ Should the above fail, make sure the virtual environment is activated and manual
 Finally, re-run the test command above.
 
 
-<a id="org2afc708"></a>
+<a id="orgf685463"></a>
 
 # Launch PyReconstruct
 
@@ -59,7 +59,15 @@ Activate the virtual environment and launch PyReconstruct:
 (Note: `PyReconstruct` is also aliased to `pyrecon` and `pr`.  `make env` will not overwrite aliases already present in your terminal.)
 
 
-<a id="orgf3f3dba"></a>
+## In Wayland
+
+Wayland, a modern alternative to the ubiqitous X Window System, is become increasingly popular. PyReconstruct can be run under Wayland, but opening the 3D scene might cause it to crash. Get around this by lauching PyReconstruct in X. Simply set the QT platform variable to `xcb`:
+
+    conda activate pyrecon_dev
+    QT_QPA_PLATFORM=xcb PyReconstruct
+
+
+<a id="org948cb87"></a>
 
 # Make zarrs from contours
 
@@ -169,7 +177,7 @@ You can also create a zarr using all available tissue using the `--max_tissue` f
 </p>
 
 
-<a id="orgd510a3b"></a>
+<a id="orgf059f7e"></a>
 
 # View zarrs in Neuroglancer
 
