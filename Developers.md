@@ -5,13 +5,13 @@ Currently, the developer version is available in Linux/macOS, but can be run thr
 
 # Table of Contents
 
-1.  [Set up / install](#org7a57bf3)
-2.  [Launch PyReconstruct](#orgf685463)
-3.  [Make zarrs from contours](#org948cb87)
-4.  [View zarrs in Neuroglancer](#orgf059f7e)
+1.  [Set up / install](#org85bec45)
+2.  [Launch PyReconstruct](#org40666c8)
+3.  [Make zarrs from contours](#orgec5a1c9)
+4.  [View zarrs in Neuroglancer](#org59fa33a)
 
 
-<a id="org7a57bf3"></a>
+<a id="org85bec45"></a>
 
 # Set up / install
 
@@ -32,7 +32,7 @@ Create the environment:
 
     make env
 
-(You can change the default name of the virtual environment by modifying `ENV_DIR` in the `Makefile` before running `make env`.)
+(You can change the default name of the virtual environment by modifying `ENV_NAME` in the `Makefile` before running `make env`.)
 
 `link_shell.sh`, which is executed when making the environment, adds commands, modifies pre- and post-environment activation hooks, and amends `sys.path` to include the repo root. To check that these scripts were linked properly during the process of making the environment, we have included a simple test command, which should produce output to the terminal. Test it by running the following:
 
@@ -47,7 +47,7 @@ Should the above fail, make sure the virtual environment is activated and manual
 Finally, re-run the test command above.
 
 
-<a id="orgf685463"></a>
+<a id="org40666c8"></a>
 
 # Launch PyReconstruct
 
@@ -67,7 +67,7 @@ Wayland, a modern alternative to the ubiqitous X Window System, is become increa
     QT_QPA_PLATFORM=xcb PyReconstruct
 
 
-<a id="org948cb87"></a>
+<a id="orgec5a1c9"></a>
 
 # Make zarrs from contours
 
@@ -177,7 +177,7 @@ You can also create a zarr using all available tissue using the `--max_tissue` f
 </p>
 
 
-<a id="orgf059f7e"></a>
+<a id="org59fa33a"></a>
 
 # View zarrs in Neuroglancer
 

@@ -32,7 +32,7 @@ Create the environment:
 make env
 #+END_SRC
 
-(You can change the default name of the virtual environment by modifying =ENV_DIR= in the ~Makefile~ before running =make env=.)
+(You can change the default name of the virtual environment by modifying =ENV_NAME= in the ~Makefile~ before running =make env=.)
 
 ~link_shell.sh~, which is executed when making the environment, adds commands, modifies pre- and post-environment activation hooks, and amends =sys.path= to include the repo root. To check that these scripts were linked properly during the process of making the environment, we have included a simple test command, which should produce output to the terminal. Test it by running the following:
 
