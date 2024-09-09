@@ -5,19 +5,19 @@ Currently, the developer version is available in Linux/macOS, but can be run thr
 
 # Table of Contents
 
-1.  [Set up / install](#org85bec45)
-2.  [Launch PyReconstruct](#org40666c8)
-3.  [Make zarrs from contours](#orgec5a1c9)
-4.  [View zarrs in Neuroglancer](#org59fa33a)
+1.  [Install](#orgc953286)
+2.  [Launch PyReconstruct](#orgcf1324d)
+3.  [Make zarrs from contours](#orgd1140cf)
+4.  [View zarrs in Neuroglancer](#org6896e47)
 
 
-<a id="org85bec45"></a>
+<a id="orgc953286"></a>
 
-# Set up / install
+# Install
 
-Make sure you have `git`, `gcc`, `make`, and `conda` before setting up this version of PyReconstruct.
+Make sure you have `git`, `gcc`, `make`, and `conda` packages and the `realpath` command before setting up the dev version of PyReconstruct.
 
-(In macOS, [Homebrew](https://brew.sh/) is an easy-to-use tool for installing these packages. For example, installing gcc with Homebrew is as simple as `homebrew install gcc`.)
+(In macOS, [Homebrew](https://brew.sh/) is an easy-to-use tool for installing packages. For example, install gcc with Homebrew: `brew install gcc`. The `realpath` command comes with the `coreutils` package: `brew install coreutils`.)
 
 Clone the repo and change your working directory:
 
@@ -47,7 +47,7 @@ Should the above fail, make sure the virtual environment is activated and manual
 Finally, re-run the test command above.
 
 
-<a id="org40666c8"></a>
+<a id="orgcf1324d"></a>
 
 # Launch PyReconstruct
 
@@ -67,7 +67,7 @@ Wayland, a modern alternative to the ubiqitous X Window System, is become increa
     QT_QPA_PLATFORM=xcb PyReconstruct
 
 
-<a id="orgec5a1c9"></a>
+<a id="orgd1140cf"></a>
 
 # Make zarrs from contours
 
@@ -177,7 +177,7 @@ You can also create a zarr using all available tissue using the `--max_tissue` f
 </p>
 
 
-<a id="org59fa33a"></a>
+<a id="org6896e47"></a>
 
 # View zarrs in Neuroglancer
 

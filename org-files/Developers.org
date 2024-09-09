@@ -7,11 +7,11 @@ Currently, the developer version is available in Linux/macOS, but can be run thr
 
 #+TOC: headlines 1
 
-* Set up / install
+* Install
 
-Make sure you have =git=, =gcc=, =make=, and =conda= before setting up this version of PyReconstruct.
+Make sure you have =git=, =gcc=, =make=, and =conda= packages and the =realpath= command before setting up the dev version of PyReconstruct.
 
-(In macOS, [[https://brew.sh/][Homebrew]] is an easy-to-use tool for installing these packages. For example, installing gcc with Homebrew is as simple as =homebrew install gcc=.)
+(In macOS, [[https://brew.sh/][Homebrew]] is an easy-to-use tool for installing packages. For example, install gcc with Homebrew: =brew install gcc=. The =realpath= command comes with the =coreutils= package: =brew install coreutils=.)
 
 Clone the repo and change your working directory:
 
