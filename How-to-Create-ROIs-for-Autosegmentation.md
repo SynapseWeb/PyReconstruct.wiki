@@ -1,5 +1,3 @@
-# How to Create ROIs for Autosegmentation
-
 This guide walks through creating regions of interest (ROIs) to use with the autosegmentation tool in PyReconstruct.
 
 ## Steps
