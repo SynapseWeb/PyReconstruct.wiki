@@ -15,4 +15,4 @@ Browse this wiki using the links below or in the side bar.
 3. [Overview and data structures](Overview)
 4. [User interface](UI)
 5. [Developer version](Developers)
-6. [Creating ROIs for Autosegmentation] (How to Create ROIs for Autosegmentation)
+6. [Create ROIs for Autosegmentation](https://github.com/SynapseWeb/PyReconstruct/wiki/How-to-Create-ROIs-for-Autosegmentation)
