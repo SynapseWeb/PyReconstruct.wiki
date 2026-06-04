@@ -4,7 +4,7 @@
 
 # Welcome!
 
-PyReconstruct is  an actively maintained, extensible version of **RECONSTRUCT** (synapseweb.clm.utexas.edu) written entirely in Python. In this wiki, you will find information concerning installing and launching PyReconstruct, a quickstart guide, an explanation of PyReconstruct data structures.
+PyReconstruct is  an actively maintained, extensible version of [Reconstruct](https://synapseweb.clm.utexas.edu/software) written entirely in Python. In this wiki, you will find information concerning installing and launching PyReconstruct, a quickstart guide, an explanation of PyReconstruct data structures.
 
 Browse this wiki using the links below or in the side bar.
 
