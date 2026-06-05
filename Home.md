@@ -1,5 +1,5 @@
 <p align="center">
-<img src="assets/img/logo.png" alt="PyReconstruct logo" title="PyReconstruct logo">
+<img src="PyReconstruct/assets/img/logo.png" alt="PyReconstruct logo" title="PyReconstruct logo">
 </p>
 
 # Welcome!
